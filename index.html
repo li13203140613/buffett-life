@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>buffett.life — Walking in Warren Buffett's Shoes | 巴菲特人生模拟器 (1930–2025)</title>
+  <meta name="description" content="Walk through Warren Buffett's life month by month (1930–2025): 20 real historical crossroads, multi-stock portfolio & manual sell timing, U.S. S&P 500 century chart, and your Buffett similarity score." />
+  <link rel="canonical" href="https://buffett.life/" />
+  <meta property="og:title" content="buffett.life — Walking in Warren Buffett's Shoes (1930–2025)" />
+  <meta property="og:description" content="20 real historical crossroads, live multi-stock holdings, vintage front-page headlines, and your personal Buffett similarity score." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://buffett.life/" />
+  <meta property="og:image" content="https://buffett.life/assets/scene-legacy-2025.png" />
+  <meta property="og:site_name" content="buffett.life" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="buffett.life — How Similar Are You to Warren Buffett?" />
+  <meta name="twitter:description" content="Make 20 real decisions across a century (1930–2025), time your stock exits, and get your Buffett similarity report." />
+  <meta name="twitter:image" content="https://buffett.life/assets/scene-legacy-2025.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "buffett.life — Walking in Warren Buffett's Shoes",
+    "url": "https://buffett.life/",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "inLanguage": ["en", "zh-CN"],
+    "description": "Interactive historical life simulator covering Warren Buffett's 1930–2025 journey across 20 real crossroads, monthly chronicle, multi-stock holdings, and Buffett similarity report."
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23184231'/%3E%3Crect x='4' y='4' width='56' height='56' rx='5' fill='none' stroke='%238d6a32' stroke-width='2.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='28' font-weight='bold' fill='%23f6f2e9'%3EOB%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="pageShell" class="page-shell" data-mood="calm">
+    <!-- Persistent Top Time-Control Bar (1in8b.life style) -->
+    <header id="topBar" class="topbar" aria-label="Time controls and navigation"></header>
+
+    <!-- Main Dynamic View Container (3-column Passport Dashboard OR Final Report) -->
+    <main id="appRoot" class="app-main" aria-live="polite"></main>
+
+    <!-- Decision Modal Root -->
+    <div id="decisionModalRoot" class="modal-root" aria-hidden="true"></div>
+
+    <footer style="text-align:center;padding:18px 16px 28px;font-size:12px;color:#7e766b;">
+      buffett.life · Fan-made Educational Tribute · Not affiliated with Warren Buffett or Berkshire Hathaway Inc.
+    </footer>
+  </div>
+
+  <!-- Scripts loaded in order so file:// double-click works without CORS issues -->
+  <script src="data/i18n.js"></script>
+  <script src="data/chapters-part1.js"></script>
+  <script src="data/chapters-part2.js"></script>
+  <script src="data/life-chronicle.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/life-engine.js"></script>
+  <script src="js/share.js"></script>
+  <script src="js/poster.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
