@@ -1,40 +1,140 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>buffett.life — Walking in Warren Buffett's Shoes | 巴菲特人生模拟器 (1930–2025)</title>
-  <meta name="description" content="Walk through Warren Buffett's life month by month (1930–2025): 20 real historical crossroads, multi-stock portfolio & manual sell timing, U.S. S&P 500 century chart, and your Buffett similarity score." />
+  <title>Warren Buffett Life Simulator (1930–2025) | buffett.life</title>
+  <meta name="description" content="Walk in Warren Buffett's shoes from 1930 to 2025. Make 20 real investing decisions, time stock exits on the S&P 500, and get your Buffett similarity score." />
   <link rel="canonical" href="https://buffett.life/" />
-  <meta property="og:title" content="buffett.life — Walking in Warren Buffett's Shoes (1930–2025)" />
-  <meta property="og:description" content="20 real historical crossroads, live multi-stock holdings, vintage front-page headlines, and your personal Buffett similarity score." />
+  <meta property="og:title" content="Warren Buffett Life Simulator (1930–2025) | buffett.life" />
+  <meta property="og:description" content="Walk in Warren Buffett's shoes from 1930 to 2025. Make 20 real investing decisions, time stock exits on the S&P 500, and get your Buffett similarity score." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://buffett.life/" />
-  <meta property="og:image" content="https://buffett.life/assets/scene-legacy-2025.png" />
+  <meta property="og:image" content="https://buffett.life/assets/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:site_name" content="buffett.life" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="buffett.life — How Similar Are You to Warren Buffett?" />
-  <meta name="twitter:description" content="Make 20 real decisions across a century (1930–2025), time your stock exits, and get your Buffett similarity report." />
-  <meta name="twitter:image" content="https://buffett.life/assets/scene-legacy-2025.png" />
+  <meta name="twitter:title" content="Warren Buffett Life Simulator (1930–2025) | buffett.life" />
+  <meta name="twitter:description" content="Make 20 real decisions across a century (1930–2025), time your stock exits on the S&P 500, and get your Buffett similarity report." />
+  <meta name="twitter:image" content="https://buffett.life/assets/og-cover.jpg" />
+  <link rel="preload" as="image" href="assets/portrait-child.webp" fetchpriority="high" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "buffett.life — Walking in Warren Buffett's Shoes",
-    "url": "https://buffett.life/",
-    "applicationCategory": "EducationalApplication",
-    "operatingSystem": "Any",
-    "inLanguage": ["en", "zh-CN"],
-    "description": "Interactive historical life simulator covering Warren Buffett's 1930–2025 journey across 20 real crossroads, monthly chronicle, multi-stock holdings, and Buffett similarity report."
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://buffett.life/#website",
+        "url": "https://buffett.life/",
+        "name": "buffett.life",
+        "description": "Interactive Warren Buffett life simulator spanning 1930 to 2025 with 20 historical investing crossroads and S&P 500 market tracking.",
+        "inLanguage": ["en", "zh-CN"],
+        "publisher": {
+          "@id": "https://buffett.life/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://buffett.life/#organization",
+        "name": "buffett.life",
+        "url": "https://buffett.life/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://buffett.life/assets/og-cover.jpg",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://buffett.life/#app",
+        "name": "Warren Buffett Life Simulator (1930–2025)",
+        "url": "https://buffett.life/",
+        "image": "https://buffett.life/assets/og-cover.jpg",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any",
+        "inLanguage": ["en", "zh-CN"],
+        "description": "Interactive historical Warren Buffett life simulator covering 1930–2025 across 20 real investing crossroads, monthly life chronicle, live multi-stock portfolio timing, S&P 500 century data, and a personalized Buffett similarity report.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "about": {
+          "@type": "Person",
+          "name": "Warren Buffett",
+          "sameAs": "https://en.wikipedia.org/wiki/Warren_Buffett"
+        },
+        "publisher": {
+          "@id": "https://buffett.life/#organization"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://buffett.life/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How is the Warren Buffett similarity score calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your Buffett similarity score combines exact and close historical matches across all 20 crossroads with a five-trait behavioral profile covering contrarian discipline, long-term compounding, circle of competence, margin of safety, and temperament."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are the 20 decisions and S&P 500 market figures based on real history?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every decision, annual S&P 500 and Dow benchmark from 1930 to 2025, charity lunch milestone, and major holding timeline in this Warren Buffett life simulator is grounded in documented Berkshire Hathaway shareholder letters and public financial history."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if I sell a stock early like Coca-Cola or Apple?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Selling a live position locks in your realized return immediately, removes that holding from future compounding, and triggers a post-exit audit in your final report labeling the move as Sold Early or Great Exit based on subsequent stock performance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What were Warren Buffett's biggest mistakes included in the simulator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Warren Buffett life simulator includes Buffett's most famous documented errors—buying Berkshire's failing textile mill out of spite in 1965, paying with stock for Dexter Shoe in 1993, missing Google's 2004 IPO, betting $10.7 billion on IBM in 2011, and buying airlines before the 2020 pandemic—so copying him blindly does not always maximize net worth."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I share my personal Omaha Final Edition result with friends?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Completing the 1930–2025 run unlocks a shareable URL that encodes all 20 choices for instant replay plus a downloadable high-resolution Omaha Final Edition memorial poster."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is buffett.life free and affiliated with Berkshire Hathaway?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "buffett.life is 100% free to play with no login or paywall, and it is an independent fan-made educational tribute with no affiliation with Warren Buffett or Berkshire Hathaway Inc."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23184231'/%3E%3Crect x='4' y='4' width='56' height='56' rx='5' fill='none' stroke='%238d6a32' stroke-width='2.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='28' font-weight='bold' fill='%23f6f2e9'%3EOB%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=20261204" />
 </head>
 <body>
   <div id="pageShell" class="page-shell" data-mood="calm">
     <!-- Persistent Top Time-Control Bar (1in8b.life style) -->
-    <header id="topBar" class="topbar" aria-label="Time controls and navigation"></header>
+    <header id="topBar" class="topbar" role="banner" aria-label="Time controls and navigation"></header>
 
     <!-- Main Dynamic View Container (3-column Passport Dashboard OR Final Report) -->
     <main id="appRoot" class="app-main" aria-live="polite"></main>
@@ -42,20 +142,166 @@
     <!-- Decision Modal Root -->
     <div id="decisionModalRoot" class="modal-root" aria-hidden="true"></div>
 
-    <footer style="text-align:center;padding:18px 16px 28px;font-size:12px;color:#7e766b;">
+    <!-- Static Editorial Archive & FAQ (Vintage Newspaper Print Edition) -->
+    <article id="editorialArchive" class="editorial-archive" aria-label="Warren Buffett Life Archive and FAQ">
+      <div class="archive-masthead">
+        <div class="archive-kicker">THE OMAHA CHRONICLE · ARCHIVAL EDITION · 1930–2025</div>
+        <h1 class="archive-title">Warren Buffett Life Simulator (1930–2025)</h1>
+        <p class="archive-lead">
+          An interactive historical chronicle and decision engine built to let you experience ninety-six years of compounding, market panics, and capital allocation inside one browser tab.
+        </p>
+      </div>
+
+      <section class="archive-section">
+        <h2>What Is buffett.life and How Does the Warren Buffett Life Simulator Work?</h2>
+        <p>
+          <strong>buffett.life</strong> is a free interactive <strong>Warren Buffett life simulator</strong> that lets you step into the shoes of the Oracle of Omaha month by month from August 1930 to December 2025. Rather than reading a passive biography, you live through ninety-six years of American financial history inside a three-column passport dashboard that tracks your age, net worth, health, happiness, knowledge, relationships, and contemporary peers.
+        </p>
+        <p>
+          As the clock advances across each decade, the Warren Buffett life simulator pauses at 20 real historical crossroads—from peddling six-packs of Coca-Cola during the Great Depression to managing $300 billion in Treasury bills at age 94. Major stock purchases open live multi-stock positions that tick forward alongside 96 years of S&amp;P 500 and Dow Jones benchmarks. You decide whether to hold through crashes or manually sell early, and at age 95 the Warren Buffett life simulator generates your personal Omaha Final Edition report with a Buffett similarity score, five-trait radar comparison, and a candid Sold Early versus Great Exit portfolio debrief.
+        </p>
+      </section>
+
+      <section class="archive-section">
+        <h2>Warren Buffett's Life Timeline (1930–2025): Six Defining Eras</h2>
+        <p>
+          Every stage of this Warren Buffett life simulator tracks a distinct chapter in Buffett's career, with age-accurate portraits and historical clippings:
+        </p>
+        <div class="archive-era-grid">
+          <div class="archive-era-card">
+            <div class="archive-era-years">1930–1949 · Ages 0–19</div>
+            <h3>Omaha Roots &amp; Early Hustle</h3>
+            <p>Born in Omaha during the Great Depression, young Warren learns margins selling Coca-Cola, buys his first stock at 11, and builds early capital delivering newspapers and running pinball machines.</p>
+          </div>
+          <div class="archive-era-card">
+            <div class="archive-era-years">1950–1955 · Ages 20–25</div>
+            <h3>Columbia &amp; Ben Graham</h3>
+            <p>After Harvard rejects him, Buffett studies under Benjamin Graham at Columbia, mastering intrinsic value, margin of safety, and Mr. Market before joining Graham-Newman on Wall Street.</p>
+          </div>
+          <div class="archive-era-card">
+            <div class="archive-era-years">1956–1971 · Ages 26–41</div>
+            <h3>The Omaha Partnership</h3>
+            <p>Returning to Omaha at 26, Buffett launches his partnership, buys his $31,500 Farnam Street home, backs American Express in a panic, acquires Berkshire Hathaway, and closes the fund in 1969.</p>
+          </div>
+          <div class="archive-era-card">
+            <div class="archive-era-years">1972–1998 · Ages 42–68</div>
+            <h3>See's Candies &amp; Charlie Munger</h3>
+            <p>Guided by Charlie Munger, Buffett pivots from cheap cigar butts to durable moats—buying See's Candies, The Washington Post in 1973, and $1 billion of Coca-Cola in 1988, alongside his 1993 Dexter Shoe blunder.</p>
+          </div>
+          <div class="archive-era-card">
+            <div class="archive-era-years">1999–2015 · Ages 69–85</div>
+            <h3>1999 Bubble &amp; 2008 Crisis</h3>
+            <p>Mocked during the 1999 dot-com peak for avoiding tech speculation, Buffett becomes Wall Street's lender of last resort in 2008 with Goldman Sachs, backs BYD, and navigates Google and IBM.</p>
+          </div>
+          <div class="archive-era-card">
+            <div class="archive-era-years">2016–2025 · Ages 86–95</div>
+            <h3>Apple Reinvention &amp; Legacy</h3>
+            <p>At 86, Buffett makes Apple Berkshire's largest dollar winner, exits airlines during the 2020 pandemic, builds a $300 billion cash reserve, and prepares the leadership handoff at age 95.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="archive-section">
+        <h2>All 20 Real Historical Investing Crossroads Explained</h2>
+        <p>
+          Inside the Warren Buffett life simulator, each of the 20 chapters presents three strategic paths without revealing Buffett's real choice upfront. Browse the historical backdrop below without spoiling the answers.
+        </p>
+        <div class="archive-details-stack">
+          <details class="archive-details">
+            <summary>Early Hustle &amp; Partnership Foundations (1936–1969 · Chapters 1–8)</summary>
+            <ul class="archive-crossroads-list">
+              <li><strong>1936 (Age 6) — Six Bottles of Coca-Cola:</strong> Weighing retail margin against consumption in Depression-era Omaha.</li>
+              <li><strong>1942 (Age 11) — First Stock After Pearl Harbor:</strong> Handling paper losses and breakeven psychology on Cities Service Preferred.</li>
+              <li><strong>1950 (Age 20) — Rejected by Harvard Business School:</strong> Turning a rejection into a defining detour to Columbia.</li>
+              <li><strong>1956 (Age 26) — Leaving Wall Street for Omaha:</strong> Choosing quiet independence over the New York ticker tape.</li>
+              <li><strong>1958 (Age 28) — The $31,500 House on Farnam Street:</strong> Balancing family comfort against compounding opportunity cost.</li>
+              <li><strong>1963 (Age 33) — American Express Salad Oil Swindle:</strong> Using scuttlebutt research to judge brand strength in a panic.</li>
+              <li><strong>1965 (Age 35) — Buying Berkshire Hathaway:</strong> Navigating ego and capital allocation in a declining textile mill.</li>
+              <li><strong>1969 (Age 39) — Walking Away at the Peak:</strong> Responding when speculative markets leave few undervalued bargains.</li>
+            </ul>
+          </details>
+
+          <details class="archive-details">
+            <summary>Moats, Media &amp; Blue-Chip Compounding (1972–1999 · Chapters 9–13)</summary>
+            <ul class="archive-crossroads-list">
+              <li><strong>1972 (Age 42) — See's Candies at $25 Million:</strong> Testing whether pricing power justifies paying above book value.</li>
+              <li><strong>1973 (Age 43) — The Washington Post Crash:</strong> Buying a premier media franchise at a steep bear-market discount.</li>
+              <li><strong>1988 (Age 58) — The $1 Billion Bet on Coca-Cola:</strong> Concentrating capital in a global consumer brand after 1987.</li>
+              <li><strong>1993 (Age 63) — Dexter Shoe Stock Swap:</strong> Weighing import competition and the cost of issuing Berkshire shares.</li>
+              <li><strong>1999 (Age 69) — The Dot-Com Bubble Peak:</strong> Enduring public ridicule while staying inside your circle of competence.</li>
+            </ul>
+          </details>
+
+          <details class="archive-details">
+            <summary>Crisis Leadership, Tech Reinvention &amp; Legacy (2004–2025 · Chapters 14–20)</summary>
+            <ul class="archive-crossroads-list">
+              <li><strong>2004 (Age 74) — Google's IPO Tollbooth:</strong> Evaluating a high-margin digital ad engine already used by GEICO.</li>
+              <li><strong>2008 (Age 78) — Goldman Sachs' Midnight Call:</strong> Pricing liquidity and downside protection during a banking panic.</li>
+              <li><strong>2008 (Age 78) — Munger's Bet on BYD:</strong> Deciding whether to stretch outside your comfort zone for a partner's conviction.</li>
+              <li><strong>2011 (Age 81) — The $10.7 Billion IBM Bet:</strong> Judging whether enterprise lock-in can survive cloud disruption.</li>
+              <li><strong>2016 (Age 86) — Going All-In on Apple:</strong> Recognizing a consumer ecosystem inside a hardware stock.</li>
+              <li><strong>2020 (Age 90) — Airlines in the Pandemic:</strong> Confronting structural damage and admitting a mistake swiftly.</li>
+              <li><strong>2024–2025 (Age 94) — $300B in Cash &amp; Legacy:</strong> Balancing Treasury yields, philanthropy, and succession.</li>
+            </ul>
+          </details>
+        </div>
+      </section>
+
+      <section class="archive-section">
+        <h2>Frequently Asked Questions About Warren Buffett &amp; This Simulator</h2>
+        <div class="archive-faq-list">
+          <div class="archive-faq-item">
+            <h3>How is the Warren Buffett similarity score calculated?</h3>
+            <p>Your Buffett similarity score combines exact and close historical matches across all 20 crossroads with a five-trait behavioral profile covering contrarian discipline, long-term compounding, circle of competence, margin of safety, and temperament.</p>
+          </div>
+          <div class="archive-faq-item">
+            <h3>Are the 20 decisions and S&amp;P 500 market figures based on real history?</h3>
+            <p>Yes. Every decision, annual S&amp;P 500 and Dow benchmark from 1930 to 2025, charity lunch milestone, and major holding timeline in this Warren Buffett life simulator is grounded in documented Berkshire Hathaway shareholder letters and public financial history.</p>
+          </div>
+          <div class="archive-faq-item">
+            <h3>What happens if I sell a stock early like Coca-Cola or Apple?</h3>
+            <p>Selling a live position locks in your realized return immediately, removes that holding from future compounding, and triggers a post-exit audit in your final report labeling the move as Sold Early or Great Exit based on subsequent stock performance.</p>
+          </div>
+          <div class="archive-faq-item">
+            <h3>What were Warren Buffett's biggest mistakes included in the simulator?</h3>
+            <p>The Warren Buffett life simulator includes Buffett's most famous documented errors—buying Berkshire's failing textile mill out of spite in 1965, paying with stock for Dexter Shoe in 1993, missing Google's 2004 IPO, betting $10.7 billion on IBM in 2011, and buying airlines before the 2020 pandemic—so copying him blindly does not always maximize net worth.</p>
+          </div>
+          <div class="archive-faq-item">
+            <h3>Can I share my personal Omaha Final Edition result with friends?</h3>
+            <p>Yes. Completing the 1930–2025 run unlocks a shareable URL that encodes all 20 choices for instant replay plus a downloadable high-resolution Omaha Final Edition memorial poster.</p>
+          </div>
+          <div class="archive-faq-item">
+            <h3>Is buffett.life free and affiliated with Berkshire Hathaway?</h3>
+            <p>buffett.life is 100% free to play with no login or paywall, and it is an independent fan-made educational tribute with no affiliation with Warren Buffett or Berkshire Hathaway Inc.</p>
+          </div>
+        </div>
+      </section>
+
+      <nav class="archive-bottom-bar" aria-label="Further reading and simulator navigation">
+        <div class="archive-sources">
+          <span class="archive-sources-label">Primary Reading &amp; Charity Archive:</span>
+          <a href="https://www.berkshirehathaway.com/letters/letters.html" target="_blank" rel="noopener noreferrer">Berkshire Hathaway Official Shareholder Letters</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://www.glide.org/" target="_blank" rel="noopener noreferrer">GLIDE Foundation (Annual Charity Lunch Beneficiary)</a>
+        </div>
+        <a class="archive-back-top" href="#topBar">Back to Simulator ↑</a>
+      </nav>
+    </article>
+
+    <footer class="site-footer" role="contentinfo">
       buffett.life · Fan-made Educational Tribute · Not affiliated with Warren Buffett or Berkshire Hathaway Inc.
     </footer>
   </div>
 
-  <!-- Scripts loaded in order so file:// double-click works without CORS issues -->
-  <script src="data/i18n.js"></script>
-  <script src="data/chapters-part1.js"></script>
-  <script src="data/chapters-part2.js"></script>
-  <script src="data/life-chronicle.js"></script>
-  <script src="js/scoring.js"></script>
-  <script src="js/life-engine.js"></script>
-  <script src="js/share.js"></script>
-  <script src="js/poster.js"></script>
-  <script src="js/app.js"></script>
+  <!-- Scripts loaded in order with defer to eliminate render blocking -->
+  <script defer src="data/i18n.js?v=20261204"></script>
+  <script defer src="data/chapters-part1.js?v=20261204"></script>
+  <script defer src="data/chapters-part2.js?v=20261204"></script>
+  <script defer src="data/life-chronicle.js?v=20261204"></script>
+  <script defer src="js/scoring.js?v=20261204"></script>
+  <script defer src="js/life-engine.js?v=20261204"></script>
+  <script defer src="js/share.js?v=20261204"></script>
+  <script defer src="js/poster.js?v=20261204"></script>
+  <script defer src="js/app.js?v=20261204"></script>
 </body>
 </html>

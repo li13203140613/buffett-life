@@ -877,7 +877,7 @@
       middleHeroHtml = `
         <section class="card" aria-label="Era Scene">
           <div class="scene-card-img-wrap scene-banner">
-            <img src="${escapeHtml(sceneInfo.image)}" alt="${escapeHtml(sceneInfo.caption[lang])}" />
+            <img src="${escapeHtml(sceneInfo.image)}" alt="${escapeHtml(sceneInfo.caption[lang])}" width="960" height="536" decoding="async" />
             ${moodBadge ? `<span class="scene-mood-pill ${isCrisisMood ? 'crisis' : ''}">${escapeHtml(moodBadge)}</span>` : ''}
             ${hasHolding ? `<div class="scene-toggle-float">${viewToggleHtml}</div>` : ''}
             <div class="scene-market-overlay" aria-label="U.S. Stock Market Ticker">
@@ -1036,7 +1036,7 @@
               <span>BRK-A</span>
             </div>
             <div id="passportPhotoWrap" class="passport-portrait-wrap passport-hero-photo">
-              <img src="${escapeHtml(portraitSrc)}" alt="Warren Buffett age ${snap.age}" />
+              <img src="${escapeHtml(portraitSrc)}" alt="Warren Buffett age ${snap.age}" width="512" height="512" fetchpriority="high" decoding="async" />
               <div class="passport-photo-fallback">WB</div>
               <span class="passport-era-badge">${escapeHtml(portraitBadgeText)}</span>
             </div>
@@ -1697,7 +1697,7 @@
             </div>
             <div>
               <div class="archetype-tag">${escapeHtml(report.archetype.enTag)}</div>
-              <h1 class="archetype-title">${escapeHtml(report.archetype.title)}</h1>
+              <h2 class="archetype-title">${escapeHtml(report.archetype.title)}</h2>
               <p class="archetype-desc">${escapeHtml(report.archetype.desc)}</p>
             </div>
           </div>

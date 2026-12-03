@@ -49,21 +49,21 @@ function loadAppContext() {
 }
 
 const EXPECTED_PORTRAITS = [
-  'assets/portrait-child.png',
-  'assets/portrait-young.png',
-  'assets/portrait-prime.png',
-  'assets/portrait-midlife.png',
-  'assets/portrait-senior.png',
-  'assets/portrait-legend.png',
+  'assets/portrait-child.webp',
+  'assets/portrait-young.webp',
+  'assets/portrait-prime.webp',
+  'assets/portrait-midlife.webp',
+  'assets/portrait-senior.webp',
+  'assets/portrait-legend.webp',
 ];
 
 function expectedPortraitForAge(age) {
-  if (age <= 11) return 'assets/portrait-child.png';
-  if (age <= 28) return 'assets/portrait-young.png';
-  if (age <= 43) return 'assets/portrait-prime.png';
-  if (age <= 69) return 'assets/portrait-midlife.png';
-  if (age <= 81) return 'assets/portrait-senior.png';
-  return 'assets/portrait-legend.png';
+  if (age <= 11) return 'assets/portrait-child.webp';
+  if (age <= 28) return 'assets/portrait-young.webp';
+  if (age <= 43) return 'assets/portrait-prime.webp';
+  if (age <= 69) return 'assets/portrait-midlife.webp';
+  if (age <= 81) return 'assets/portrait-senior.webp';
+  return 'assets/portrait-legend.webp';
 }
 
 test('1. 20-chapter data integrity, bilingual fields, 6 portraits, 4 distinct crisis scenes, and >=12 timelines', () => {

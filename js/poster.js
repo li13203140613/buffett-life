@@ -267,7 +267,7 @@ window.BuffettApp = window.BuffettApp || {};
     canvas.height = 1440 * scale;
     const ctx = canvas.getContext('2d');
 
-    const portraitImg = await loadImageSafe('assets/portrait-legend.png', 2000);
+    const portraitImg = await loadImageSafe('assets/portrait-legend.webp', 2000);
 
     ctx.save();
     ctx.scale(scale, scale);

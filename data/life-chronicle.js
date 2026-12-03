@@ -600,12 +600,12 @@ window.BuffettApp = window.BuffettApp || {};
   }
 
   function getPortraitForAge(age) {
-    if (age <= 11) return 'assets/portrait-child.png';
-    if (age <= 28) return 'assets/portrait-young.png';
-    if (age <= 43) return 'assets/portrait-prime.png';
-    if (age <= 69) return 'assets/portrait-midlife.png';
-    if (age <= 81) return 'assets/portrait-senior.png';
-    return 'assets/portrait-legend.png';
+    if (age <= 11) return 'assets/portrait-child.webp';
+    if (age <= 28) return 'assets/portrait-young.webp';
+    if (age <= 43) return 'assets/portrait-prime.webp';
+    if (age <= 69) return 'assets/portrait-midlife.webp';
+    if (age <= 81) return 'assets/portrait-senior.webp';
+    return 'assets/portrait-legend.webp';
   }
 
   function getSceneForYear(year, activeChapter) {
@@ -622,7 +622,7 @@ window.BuffettApp = window.BuffettApp || {};
 
     if (year <= 1945) {
       return {
-        image: 'assets/scene-depression.png',
+        image: 'assets/scene-depression.webp',
         mood: 'depression',
         caption: {
           zh: '美国内布拉斯加州奥马哈 · 大萧条与二战年代的街区与祖父杂货店',
@@ -632,7 +632,7 @@ window.BuffettApp = window.BuffettApp || {};
     }
     if (year === 1963 || year === 1969 || (year >= 1973 && year <= 1974) || year === 1987 || year === 1993 || (year >= 1999 && year <= 2001) || year === 2011) {
       return {
-        image: 'assets/scene-crash-market.png',
+        image: 'assets/scene-crash-market.webp',
         mood: 'crash',
         caption: {
           zh: '华尔街风云 · 市场剧烈震荡与泡沫检验的时刻',
@@ -642,7 +642,7 @@ window.BuffettApp = window.BuffettApp || {};
     }
     if (year >= 2008 && year <= 2009) {
       return {
-        image: 'assets/scene-crisis-2008.png',
+        image: 'assets/scene-crisis-2008.webp',
         mood: 'crisis2008',
         caption: {
           zh: '2008 全球金融海啸 · 雷曼倒闭后的深夜华尔街与奥马哈热线',
@@ -652,7 +652,7 @@ window.BuffettApp = window.BuffettApp || {};
     }
     if (year >= 2020 && year <= 2021) {
       return {
-        image: 'assets/scene-covid-2020.png',
+        image: 'assets/scene-covid-2020.webp',
         mood: 'covid2020',
         caption: {
           zh: '2020 全球疫情熔断 · 空旷的航站楼与线上伯克希尔股东大会',
@@ -662,7 +662,7 @@ window.BuffettApp = window.BuffettApp || {};
     }
     if (year >= 2023) {
       return {
-        image: 'assets/scene-legacy-2025.png',
+        image: 'assets/scene-legacy-2025.webp',
         mood: 'legacy',
         caption: {
           zh: '内布拉斯加州奥马哈 · 世纪复利传奇与基维特广场的夕阳',
@@ -671,7 +671,7 @@ window.BuffettApp = window.BuffettApp || {};
       };
     }
     return {
-      image: 'assets/scene-omaha-home.png',
+      image: 'assets/scene-omaha-home.webp',
       mood: 'calm',
       caption: {
         zh: '美国内布拉斯加州奥马哈 · 法纳姆街灰泥老宅与静谧的阅读时光',
