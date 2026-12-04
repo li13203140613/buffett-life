@@ -2755,6 +2755,316 @@ a {
   padding: 16px 16px 28px;
   font-size: 12.5px;
   color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.footer-sep {
+  color: var(--border-strong);
+}
+
+.footer-feedback-link {
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.footer-feedback-link:hover {
+  color: var(--green-hover);
+}
+
+/* =========================================================
+   Feedback Top Button & Paper-White Editorial Modal
+   ========================================================= */
+.feedback-top-btn {
+  color: var(--ink-secondary);
+}
+
+.feedback-top-btn:hover:not(:disabled) {
+  color: var(--green);
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+
+#feedbackModalRoot {
+  z-index: 110;
+}
+
+.feedback-modal {
+  max-width: 520px;
+}
+
+.feedback-close-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-size: 18px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.feedback-close-btn:hover:not(:disabled) {
+  background: #eaece7;
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.feedback-modal-body {
+  padding: 20px 24px 24px;
+}
+
+.feedback-modal-title {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.feedback-modal-subtitle {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.feedback-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.feedback-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.feedback-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.feedback-tag-req {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--burgundy);
+  background: var(--burgundy-soft);
+  border: 1px solid #ecc6cb;
+  border-radius: 4px;
+  padding: 0 5px;
+  line-height: 1.5;
+}
+
+.feedback-tag-opt {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0 5px;
+  line-height: 1.5;
+}
+
+.feedback-char-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.feedback-cat-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.feedback-cat-pill {
+  height: 32px;
+  padding: 0 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.feedback-cat-pill:hover:not(:disabled) {
+  background: var(--bg-subtle);
+  border-color: var(--ink-muted);
+  color: var(--ink);
+}
+
+.feedback-cat-pill.active {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+.feedback-textarea,
+.feedback-input {
+  width: 100%;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: #fbfbfa;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 10px 12px;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.feedback-textarea {
+  resize: vertical;
+  min-height: 104px;
+}
+
+.feedback-textarea:focus,
+.feedback-input:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(24, 66, 49, 0.1);
+}
+
+.feedback-textarea::placeholder,
+.feedback-input::placeholder {
+  color: #889085;
+}
+
+.feedback-error-alert {
+  padding: 9px 12px;
+  border-radius: 6px;
+  background: var(--burgundy-soft);
+  border: 1px solid #e3b3b9;
+  color: var(--burgundy);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.feedback-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+
+.feedback-context-chip {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.feedback-submit-btn {
+  min-width: 120px;
+  padding: 9px 18px;
+  font-size: 13.5px;
+}
+
+.feedback-success-box {
+  text-align: center;
+  padding: 20px 12px 12px;
+}
+
+.feedback-success-icon {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: var(--green-soft);
+  border: 1.5px solid var(--green);
+  color: var(--green);
+  font-size: 22px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feedback-success-title {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.feedback-success-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 520px) {
+  .topbar-right {
+    gap: 6px;
+  }
+
+  .feedback-modal-body {
+    padding: 16px 16px 20px;
+  }
+
+  .feedback-cat-pill {
+    height: 36px;
+    padding: 0 12px;
+  }
+
+  .feedback-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .feedback-context-chip {
+    text-align: center;
+  }
+
+  .feedback-submit-btn {
+    width: 100%;
+  }
 }
 
 @media (max-width: 960px) {
