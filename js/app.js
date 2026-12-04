@@ -29,11 +29,30 @@
     reviewFilter: 'all',
     sharedMode: false,
     sharedAnswers: null,
+    feedbackOpen: false,
+    feedbackCategory: 'feature',
+    feedbackMessage: '',
+    feedbackContact: '',
+    feedbackSubmitting: false,
+    feedbackError: '',
+    feedbackSuccess: false,
+    reportTrackedKey: null,
   };
 
   let tickTimer = null;
   let autoDecideTimer = null;
   let modalCountdownTimer = null;
+  let feedbackAutoCloseTimer = null;
+
+  function trackEvent(name, params) {
+    try {
+      if (typeof window.trackBuffettEvent === 'function') {
+        window.trackBuffettEvent(name, params || {});
+      }
+    } catch (_) {
+      // Never block UI on analytics
+    }
+  }
 
   function formatYearMonth(year, month, lang) {
     const m = typeof month === 'number' && month >= 1 && month <= 12 ? month : 8;
@@ -209,6 +228,15 @@
       const optId = engine.pickAutoOption(stillPending);
       if (optId) {
         const res = engine.submitDecision(stillPending.id, optId);
+        if (res.ok) {
+          trackEvent('decision_made', {
+            chapter_id: stillPending.id,
+            option_id: optId,
+            year: stillPending.year,
+            age: stillPending.age,
+            auto: true,
+          });
+        }
         if (res.openedHolding) {
           ui.heroViewOverride = null;
         }
@@ -373,6 +401,7 @@
     ui.modalResult = null;
     ui.heroViewOverride = null;
     ui.lastSpecialYear = null;
+    ui.reportTrackedKey = null;
     engine.reset();
     try {
       const cleanUrl = window.location.href.split('?')[0].split('#')[0];
@@ -482,6 +511,7 @@
             <button id="langEnBtn" class="lang-btn ${ui.lang === 'en' ? 'active' : ''}" type="button">EN</button>
           </div>
           <button id="restartTopBtn" class="ctrl-btn" type="button">${escapeHtml(ts('restart'))}</button>
+          <button id="feedbackTopBtn" class="ctrl-btn feedback-top-btn" type="button">${escapeHtml(ts('feedbackBtn'))}</button>
           ${reportToggleBtn}
         </div>
       </div>
@@ -534,6 +564,9 @@
     document.getElementById('langZhBtn').addEventListener('click', () => setLang('zh'));
     document.getElementById('langEnBtn').addEventListener('click', () => setLang('en'));
     document.getElementById('restartTopBtn').addEventListener('click', handleRestart);
+    const feedbackTopBtn = document.getElementById('feedbackTopBtn');
+    if (feedbackTopBtn) feedbackTopBtn.addEventListener('click', openFeedbackModal);
+    syncFooterFeedbackLink();
 
     const openReportTopBtn = document.getElementById('openReportTopBtn');
     if (openReportTopBtn) {
@@ -1215,6 +1248,11 @@
       sellBtn.addEventListener('click', () => {
         const res = engine.sellActiveHolding();
         if (res.ok) {
+          trackEvent('stock_sold', {
+            ticker: res.sold && res.sold.ticker ? res.sold.ticker : '',
+            year: engine.currentYear,
+            return_pct: res.sold && typeof res.sold.returnPct === 'number' ? res.sold.returnPct : 0,
+          });
           if (engine.holdings.length === 0) {
             ui.heroViewOverride = null;
           }
@@ -1381,6 +1419,15 @@
           const optId = engine.pickAutoOption(ch);
           if (optId) {
             const res = engine.submitDecision(ch.id, optId);
+            if (res.ok) {
+              trackEvent('decision_made', {
+                chapter_id: ch.id,
+                option_id: optId,
+                year: ch.year,
+                age: ch.age,
+                auto: true,
+              });
+            }
             if (res.openedHolding) {
               ui.heroViewOverride = null;
             }
@@ -1407,6 +1454,13 @@
         const optId = btn.getAttribute('data-opt-id');
         const res = engine.submitDecision(ch.id, optId);
         if (res.ok) {
+          trackEvent('decision_made', {
+            chapter_id: ch.id,
+            option_id: optId,
+            year: ch.year,
+            age: ch.age,
+            auto: false,
+          });
           if (res.openedHolding) {
             ui.heroViewOverride = null;
           }
@@ -1509,6 +1563,15 @@
     const lang = ui.lang;
     const activeAnswers = ui.sharedMode && ui.sharedAnswers ? ui.sharedAnswers : engine.answers;
     const report = Scoring.evaluateReport(CHAPTERS, activeAnswers, lang);
+    const reportKey = `${ui.sharedMode ? 'shared' : 'self'}:${Object.keys(activeAnswers).length}:${report.similarity}`;
+    if (ui.reportTrackedKey !== reportKey) {
+      ui.reportTrackedKey = reportKey;
+      trackEvent('final_report_viewed', {
+        similarity: report.similarity,
+        exact_count: report.exactCount,
+        shared_mode: ui.sharedMode,
+      });
+    }
     const traitLabels = t('traits');
     const total = CHAPTERS.length;
 
@@ -1817,6 +1880,317 @@
     });
   }
 
+  /* =========================================================
+     FEEDBACK MODAL (Clean Paper-White Editorial Style)
+     ========================================================= */
+  function clearFeedbackAutoClose() {
+    if (feedbackAutoCloseTimer) {
+      clearTimeout(feedbackAutoCloseTimer);
+      feedbackAutoCloseTimer = null;
+    }
+  }
+
+  function syncFooterFeedbackLink() {
+    const footerBtn = document.getElementById('feedbackFooterBtn');
+    if (footerBtn) {
+      footerBtn.textContent = ts('footerFeedbackLink');
+    }
+  }
+
+  function buildFeedbackContext() {
+    const snap = engine.getSnapshot();
+    const identity = Chronicle.getIdentityForYear(snap.currentYear);
+    const stageStr =
+      ui.view === 'report'
+        ? ui.lang === 'zh'
+          ? '终局报告'
+          : 'Final Report'
+        : identity && identity.stage
+        ? identity.stage[ui.lang] || identity.stage.en || ''
+        : '';
+    const ageStr = ui.lang === 'zh' ? `${snap.age}岁` : `Age ${snap.age}`;
+    return `${snap.currentYear}·${ageStr}·${stageStr}`;
+  }
+
+  function openFeedbackModal() {
+    clearFeedbackAutoClose();
+    if (ui.feedbackSuccess) {
+      ui.feedbackSuccess = false;
+      ui.feedbackError = '';
+      ui.feedbackMessage = '';
+      ui.feedbackContact = '';
+    }
+    ui.feedbackError = '';
+    ui.feedbackOpen = true;
+    renderFeedbackModal();
+    const textarea = document.getElementById('feedbackMessageInput');
+    if (textarea) {
+      try {
+        textarea.focus();
+      } catch (_) {}
+    }
+  }
+
+  function closeFeedbackModal() {
+    if (ui.feedbackSubmitting) return;
+    clearFeedbackAutoClose();
+    ui.feedbackOpen = false;
+    if (ui.feedbackSuccess) {
+      ui.feedbackSuccess = false;
+      ui.feedbackMessage = '';
+      ui.feedbackContact = '';
+      ui.feedbackError = '';
+    }
+    renderFeedbackModal();
+  }
+
+  async function submitFeedback() {
+    if (ui.feedbackSubmitting) return;
+    const fb = ts('feedback');
+    const trimmed = String(ui.feedbackMessage || '').trim();
+    if (trimmed.length < 2) {
+      ui.feedbackError = fb.errTooShort;
+      renderFeedbackModal();
+      const ta = document.getElementById('feedbackMessageInput');
+      if (ta) ta.focus();
+      return;
+    }
+    if (trimmed.length > 2000) {
+      ui.feedbackError = fb.errTooLong;
+      renderFeedbackModal();
+      return;
+    }
+
+    ui.feedbackSubmitting = true;
+    ui.feedbackError = '';
+    renderFeedbackModal();
+
+    const endpoint = window.BUFFETT_FEEDBACK_API || 'https://buffett.life/api/feedback';
+    const payload = {
+      category: ui.feedbackCategory || 'feature',
+      message: trimmed,
+      contact: String(ui.feedbackContact || '').trim().slice(0, 160),
+      lang: ui.lang,
+      context: buildFeedbackContext(),
+    };
+
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      let json = null;
+      try {
+        json = await res.json();
+      } catch (_) {
+        json = null;
+      }
+
+      if (res.ok && json && json.ok) {
+        trackEvent('feedback_submitted', {
+          category: payload.category,
+          lang: payload.lang,
+        });
+        ui.feedbackSubmitting = false;
+        ui.feedbackSuccess = true;
+        ui.feedbackError = '';
+        ui.feedbackMessage = '';
+        ui.feedbackContact = '';
+        renderFeedbackModal();
+        clearFeedbackAutoClose();
+        feedbackAutoCloseTimer = setTimeout(() => {
+          feedbackAutoCloseTimer = null;
+          ui.feedbackOpen = false;
+          ui.feedbackSuccess = false;
+          renderFeedbackModal();
+        }, 2500);
+      } else {
+        ui.feedbackSubmitting = false;
+        ui.feedbackError = (json && json.error) ? String(json.error) : fb.errNetwork;
+        renderFeedbackModal();
+      }
+    } catch (_) {
+      ui.feedbackSubmitting = false;
+      ui.feedbackError = fb.errNetwork;
+      renderFeedbackModal();
+    }
+  }
+
+  function renderFeedbackModal() {
+    const modalRoot = document.getElementById('feedbackModalRoot');
+    if (!modalRoot) return;
+
+    if (!ui.feedbackOpen) {
+      modalRoot.classList.remove('open');
+      modalRoot.setAttribute('aria-hidden', 'true');
+      modalRoot.innerHTML = '';
+      return;
+    }
+
+    const fb = ts('feedback');
+    const categoriesHtml = fb.categories
+      .map(
+        (cat) => `
+          <button
+            class="feedback-cat-pill ${ui.feedbackCategory === cat.id ? 'active' : ''}"
+            data-fb-cat="${escapeHtml(cat.id)}"
+            type="button"
+            aria-pressed="${ui.feedbackCategory === cat.id ? 'true' : 'false'}"
+            ${ui.feedbackSubmitting ? 'disabled' : ''}
+          >${escapeHtml(cat.label)}</button>
+        `
+      )
+      .join('');
+
+    const charCount = String(ui.feedbackMessage || '').length;
+
+    const bodyHtml = ui.feedbackSuccess
+      ? `
+        <div class="feedback-success-box" role="status" aria-live="polite">
+          <div class="feedback-success-icon" aria-hidden="true">✓</div>
+          <h3 class="feedback-success-title">${escapeHtml(fb.successTitle)}</h3>
+          <p class="feedback-success-desc">${escapeHtml(fb.successDesc)}</p>
+        </div>
+      `
+      : `
+        <form id="feedbackForm" class="feedback-form" novalidate>
+          <div class="feedback-field">
+            <span class="feedback-label">${escapeHtml(fb.categoryLabel)}</span>
+            <div class="feedback-cat-group" role="group" aria-label="${escapeHtml(fb.categoryLabel)}">
+              ${categoriesHtml}
+            </div>
+          </div>
+
+          <div class="feedback-field">
+            <div class="feedback-label-row">
+              <label class="feedback-label" for="feedbackMessageInput">
+                ${escapeHtml(fb.messageLabel)}
+                <span class="feedback-tag-req">${escapeHtml(fb.messageRequired)}</span>
+              </label>
+              <span id="feedbackCharCount" class="feedback-char-count">${charCount} / 2000</span>
+            </div>
+            <textarea
+              id="feedbackMessageInput"
+              class="feedback-textarea"
+              rows="4"
+              maxlength="2000"
+              required
+              placeholder="${escapeHtml(fb.messagePlaceholder)}"
+              ${ui.feedbackSubmitting ? 'disabled' : ''}
+            >${escapeHtml(ui.feedbackMessage)}</textarea>
+          </div>
+
+          <div class="feedback-field">
+            <label class="feedback-label" for="feedbackContactInput">
+              ${escapeHtml(fb.contactLabel)}
+              <span class="feedback-tag-opt">${escapeHtml(fb.contactOptional)}</span>
+            </label>
+            <input
+              id="feedbackContactInput"
+              class="feedback-input"
+              type="text"
+              maxlength="160"
+              placeholder="${escapeHtml(fb.contactPlaceholder)}"
+              value="${escapeHtml(ui.feedbackContact)}"
+              ${ui.feedbackSubmitting ? 'disabled' : ''}
+            />
+          </div>
+
+          ${
+            ui.feedbackError
+              ? `<div class="feedback-error-alert" role="alert">${escapeHtml(ui.feedbackError)}</div>`
+              : ''
+          }
+
+          <div class="feedback-actions">
+            <span class="feedback-context-chip">${escapeHtml(buildFeedbackContext())}</span>
+            <button
+              id="feedbackSubmitBtn"
+              class="btn-primary feedback-submit-btn"
+              type="submit"
+              ${ui.feedbackSubmitting ? 'disabled' : ''}
+            >${escapeHtml(ui.feedbackSubmitting ? fb.submittingBtn : fb.submitBtn)}</button>
+          </div>
+        </form>
+      `;
+
+    modalRoot.classList.add('open');
+    modalRoot.setAttribute('aria-hidden', 'false');
+    modalRoot.innerHTML = `
+      <div class="decision-modal feedback-modal" role="dialog" aria-modal="true" aria-labelledby="feedbackModalTitle">
+        <div class="modal-header">
+          <span class="modal-badge">${escapeHtml(fb.badge)}</span>
+          <button
+            id="feedbackCloseBtn"
+            class="feedback-close-btn"
+            type="button"
+            aria-label="${escapeHtml(fb.closeAria)}"
+            ${ui.feedbackSubmitting ? 'disabled' : ''}
+          >×</button>
+        </div>
+        <div class="modal-body feedback-modal-body">
+          <h2 id="feedbackModalTitle" class="feedback-modal-title">${escapeHtml(fb.title)}</h2>
+          <p class="feedback-modal-subtitle">${escapeHtml(fb.subtitle)}</p>
+          ${bodyHtml}
+        </div>
+      </div>
+    `;
+
+    // Backdrop click closes modal
+    modalRoot.onclick = (e) => {
+      if (e.target === modalRoot && !ui.feedbackSubmitting) {
+        closeFeedbackModal();
+      }
+    };
+
+    const closeBtn = document.getElementById('feedbackCloseBtn');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closeFeedbackModal);
+    }
+
+    modalRoot.querySelectorAll('.feedback-cat-pill[data-fb-cat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (ui.feedbackSubmitting) return;
+        ui.feedbackCategory = btn.getAttribute('data-fb-cat');
+        modalRoot.querySelectorAll('.feedback-cat-pill[data-fb-cat]').forEach((b) => {
+          const active = b.getAttribute('data-fb-cat') === ui.feedbackCategory;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      });
+    });
+
+    const msgInput = document.getElementById('feedbackMessageInput');
+    const countEl = document.getElementById('feedbackCharCount');
+    if (msgInput) {
+      msgInput.addEventListener('input', () => {
+        ui.feedbackMessage = msgInput.value;
+        if (countEl) countEl.textContent = `${msgInput.value.length} / 2000`;
+        if (ui.feedbackError) {
+          ui.feedbackError = '';
+          const alertEl = modalRoot.querySelector('.feedback-error-alert');
+          if (alertEl) alertEl.remove();
+        }
+      });
+    }
+
+    const contactInput = document.getElementById('feedbackContactInput');
+    if (contactInput) {
+      contactInput.addEventListener('input', () => {
+        ui.feedbackContact = contactInput.value;
+      });
+    }
+
+    const form = document.getElementById('feedbackForm');
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        submitFeedback();
+      });
+    }
+  }
+
   function render() {
     renderTopBar();
     if (ui.view === 'report') {
@@ -1825,6 +2199,9 @@
       renderDashboard();
     }
     renderModal();
+    if (ui.feedbackOpen) {
+      renderFeedbackModal();
+    }
   }
 
   /* =========================================================
@@ -1832,8 +2209,16 @@
      ========================================================= */
   document.addEventListener('keydown', (e) => {
     if (e.isComposing || e.keyCode === 229) return;
+
+    if (ui.feedbackOpen) {
+      if (e.key === 'Escape' && !ui.feedbackSubmitting) {
+        closeFeedbackModal();
+      }
+      return;
+    }
+
     const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
-    if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
 
     if (ui.modalChapterId) {
       if (e.key === '1' || e.key === '2' || e.key === '3') {
@@ -1865,6 +2250,11 @@
      BOOTSTRAP
      ========================================================= */
   function init() {
+    const footerFbBtn = document.getElementById('feedbackFooterBtn');
+    if (footerFbBtn) {
+      footerFbBtn.addEventListener('click', openFeedbackModal);
+    }
+
     const shared = Share.parseShareFromUrl(window.location.href, CHAPTERS);
     if (shared) {
       ui.lang = shared.lang;
