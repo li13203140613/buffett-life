@@ -310,7 +310,7 @@
   <script defer src="js/poster.js?v=20261204"></script>
   <script defer src="js/app.js?v=20261204c"></script>
 
-  <!-- Zero-blocking deferred GA4 (loads 1.5s after window.load to preserve LCP/CWV) -->
+  <!-- Zero-blocking deferred GA4 & Microsoft Clarity (loads 1.5s after window.load to preserve LCP/CWV) -->
   <script>
     window.trackBuffettEvent = function (name, params) {
       try {
@@ -331,6 +331,12 @@
         s.async = true;
         s.src = 'https://www.googletagmanager.com/gtag/js?id=G-6LB9SN7N58';
         document.head.appendChild(s);
+
+        (function (c, l, a, r, i, t, y) {
+          c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+          t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+          y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, 'clarity', 'script', 'znongog72f');
       }, 1500);
     });
   </script>
